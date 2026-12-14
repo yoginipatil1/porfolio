@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOVA | Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #10101c;
+            color: #fff;
+        }
+
+        :root {
+            --purple: #a78bfa;
+            --card: #1c1c2b;
+            --muted: #aaa9bb;
+            --border: #303044;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .dashboard-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+
+        .sidebar {
+            width: 250px;
+            min-width: 250px;
+            background: #171725;
+            border-right: 1px solid var(--border);
+            padding: 30px 18px;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .logo {
+            font-size: 30px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin: 0 12px 45px;
+        }
+
+        .logo span {
+            color: var(--purple);
+        }
+
+        .menu-heading {
+            font-size: 10px;
+            color: #77768c;
+            letter-spacing: 2px;
+            margin: 22px 12px 12px;
+        }
+
+        .side-link {
+            display: block;
+            padding: 14px 15px;
+            margin-bottom: 7px;
+            color: #aaa9bb;
+            font-size: 14px;
+            border-radius: 8px;
+            transition: .3s;
+        }
+
+        .side-link:hover,
+        .side-link.active {
+            background: #34284e;
+            color: var(--purple);
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+            border-top: 1px solid var(--border);
+            padding-top: 20px;
+        }
+
+        .user-mini {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: #7653c7;
+            font-weight: bold;
+        }
+
+        .user-mini h4 {
+            font-size: 13px;
+        }
+
+        .user-mini p {
+            color: var(--muted);
+            font-size: 11px;
+            margin-top: 5px;
+        }
+
+        .logout-btn {
+            width: 100%;
+            padding: 12px;
+            background: #30202d;
+            color: #ff8caa;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        /* Main */
+
+        .main-content {
+            flex: 1;
+            min-width: 0;
+            padding: 30px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .topbar h2 {
+            font-size: 25px;
+        }
+
+        .topbar p {
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 6px;
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .notification {
+            background: var(--card);
+            border: 1px solid var(--border);
+            padding: 10px 14px;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .profile-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(120deg, #a78bfa, #6d28d9);
+            display: grid;
+            place-items: center;
+            font-weight: bold;
+        }
+
+        .menu-toggle {
+            display: none;
+            padding: 8px 12px;
+            background: var(--card);
+            color: white;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        /* Welcome */
+
+        .welcome-card {
+            padding: 35px;
+            background: linear-gradient(110deg, #38245d, #211d38);
+            border: 1px solid #49366e;
+            border-radius: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .welcome-card h1 {
+            font-size: 32px;
+            margin: 15px 0 8px;
+        }
+
+        .welcome-card h1 span {
+            color: var(--purple);
+        }
+
+        .welcome-card p {
+            color: #ccc5df;
+            font-size: 13px;
+        }
+
+        .welcome-symbol {
+            font-size: 85px;
+            color: var(--purple);
+        }
+
+        /* Statistics */
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 22px;
+        }
+
+        .stat-icon {
+            width: 40px;
+            height: 40px;
+            display: grid;
+            place-items: center;
+            border-radius: 10px;
+            font-size: 21px;
+            margin-bottom: 18px;
+        }
+
+        .purple {
+            background: #38285d;
+            color: #b99cff;
+        }
+
+        .blue {
+            background: #203a57;
+            color: #70b7ff;
+        }
+
+        .orange {
+            background: #513b29;
+            color: #ffbb79;
+        }
+
+        .green {
+            background: #214839;
+            color: #72dfae;
+        }
+
+        .stat-card p {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .stat-card h2 {
+            font-size: 30px;
+            margin: 12px 0 7px;
+        }
+
+        .stat-card small {
+            color: #85849a;
+            font-size: 11px;
+        }
+
+        /* Content Cards */
+
+        .content-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        .section-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            gap: 15px;
+        }
+
+        .section-title h2,
+        .content-card>h2 {
+            font-size: 19px;
+        }
+
+        .section-title p,
+        .card-subtitle {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 7px;
+        }
+
+        .add-btn {
+            padding: 11px 17px;
+            background: #7653c7;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .project-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 17px 0;
+            border-bottom: 1px solid var(--border);
+            gap: 12px;
+        }
+
+        .project-row:last-child {
+            border-bottom: none;
+        }
+
+        .project-details {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .project-icon {
+            width: 42px;
+            height: 42px;
+            background: #302849;
+            border-radius: 10px;
+            display: grid;
+            place-items: center;
+        }
+
+        .project-details h4 {
+            font-size: 13px;
+        }
+
+        .project-details p {
+            color: var(--muted);
+            font-size: 11px;
+            margin-top: 5px;
+        }
+
+        .status {
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 10px;
+        }
+
+        .completed {
+            color: #6de0ad;
+            background: #214839;
+        }
+
+        .progress {
+            color: #c1a3ff;
+            background: #38285d;
+        }
+
+        /* Bottom Grid */
+
+        .bottom-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 20px;
+        }
+
+        .activity-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            margin-top: 25px;
+        }
+
+        .activity-item h4 {
+            font-size: 13px;
+        }
+
+        .activity-item p {
+            color: var(--muted);
+            font-size: 11px;
+            margin-top: 6px;
+        }
+
+        .activity-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-top: 4px;
+        }
+
+        .purple-dot {
+            background: #a78bfa;
+        }
+
+        .blue-dot {
+            background: #70b7ff;
+        }
+
+        .green-dot {
+            background: #72dfae;
+        }
+
+        .profile-card {
+            text-align: center;
+        }
+
+        .large {
+            width: 75px;
+            height: 75px;
+            font-size: 25px;
+            margin: 0 auto 15px;
+        }
+
+        .profile-card h2 {
+            margin-bottom: 7px;
+        }
+
+        .profile-card>p {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .profile-info {
+            margin: 25px 0;
+            border-top: 1px solid var(--border);
+        }
+
+        .profile-info p {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            padding: 13px 0;
+            border-bottom: 1px solid var(--border);
+            color: var(--muted);
+        }
+
+        .profile-info span {
+            color: white;
+        }
+
+        .profile-info .online {
+            color: #72dfae;
+        }
+
+        .profile-btn {
+            width: 100%;
+            padding: 12px;
+            border-radius: 7px;
+            border: 1px solid #a78bfa;
+            background: transparent;
+            color: #a78bfa;
+            cursor: pointer;
+        }
+
+        .dashboard-footer {
+            text-align: center;
+            color: #77768c;
+            font-size: 11px;
+            padding: 20px;
+        }
+
+        /* Responsive */
+
+        @media(max-width: 1050px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 750px) {
+            .sidebar {
+                position: fixed;
+                left: -260px;
+                top: 0;
+                z-index: 100;
+                transition: .3s;
+                height: 100vh;
+            }
+
+            .sidebar.open {
+                left: 0;
+            }
+
+            .main-content {
+                padding: 20px 15px;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .topbar {
+                gap: 12px;
+            }
+
+            .bottom-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .welcome-card h1 {
+                font-size: 24px;
+            }
+        }
+
+        @media(max-width: 450px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .welcome-symbol {
+                display: none;
+            }
+
+            .project-row {
+                align-items: flex-start;
+            }
+
+            .status {
+                font-size: 9px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="dashboard-layout">
+
+        <aside class="sidebar" id="sidebar"><a href="#" class="logo">NOVA<span>.</span></a>
+            <p class="menu-heading">MAIN MENU</p><a href="#overview" class="side-link active">▦ Dashboard</a><a
+                href="#projects" class="side-link">◈ My Projects</a><a href="#analytics" class="side-link">▥
+                Analytics</a><a href="#activity" class="side-link">◷ Activities</a>
+            <p class="menu-heading">WORKSPACE</p><a href="#projects" class="side-link">✦ Creative Work</a><a
+                href="#settings" class="side-link">⚙ Settings</a>
+            <div class="sidebar-bottom">
+                <div class="user-mini">
+                    <div class="avatar" id="sidebarAvatar">N</div>
+                    <div>
+                        <h4 id="sidebarName">User</h4>
+                        <p>Member</p>
+                    </div>
+                </div><button class="logout-btn" id="logoutBtn">↪ Logout </button>
+            </div>
+        </aside>
+        < !-- Main Content -->
+            <main class="main-content" id="overview">
+                <header class="topbar"><button id="menuToggle" class="menu-toggle">☰</button>
+                    <div>
+                        <h2>Dashboard</h2>
+                        <p>Welcome to your NOVA workspace.</p>
+                    </div>
+                    <div class="topbar-right"><button class="notification">♧</button>
+                        <div class="profile-avatar" id="profileAvatar">N</div>
+                    </div>
+                </header>
+                < !-- Welcome -->
+                    <section class="welcome-card">
+                        <div><span class="tagline">YOUR CREATIVE SPACE</span>
+                            <h1>Hello,
+                                <span id="welcomeName">User</span> ! 👋
+                            </h1>
+                            <p>Let's make something amazing today.</p>
+                        </div>
+                        <div class="welcome-symbol">✦</div>
+                    </section>
+                    < !-- Statistics -->
+                        <section class="stats-grid" id="analytics">
+                            <div class="stat-card">
+                                <div class="stat-icon purple">◈</div>
+                                <p>Total Projects</p>
+                                <h2 id="projectCount">04</h2><small>Projects in workspace</small>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon blue">▦</div>
+                                <p>Completed</p>
+                                <h2 id="completedCount">02</h2><small>Completed projects</small>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon orange">◷</div>
+                                <p>In Progress</p>
+                                <h2 id="progressCount">02</h2><small>Active projects</small>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon green">✧</div>
+                                <p>Productivity</p>
+                                <h2>85%</h2><small>Demo performance score</small>
+                            </div>
+                        </section>
+                        < !-- Projects -->
+                            <section class="content-card" id="projects">
+                                <div class="section-title">
+                                    <div>
+                                        <h2>My Projects</h2>
+                                        <p>Manage your creative work.</p>
+                                    </div><button class="add-btn" id="addProjectBtn">+Add Project </button>
+                                </div>
+                                <div class="project-list" id="projectList">
+                                    <div class="project-row">
+                                        <div class="project-details">
+                                            <div class="project-icon">🌐</div>
+                                            <div>
+                                                <h4>Website Redesign</h4>
+                                                <p>Website Development</p>
+                                            </div>
+                                        </div><span class="status completed">Completed</span>
+                                    </div>
+                                    <div class="project-row">
+                                        <div class="project-details">
+                                            <div class="project-icon">🎨</div>
+                                            <div>
+                                                <h4>Brand Identity</h4>
+                                                <p>Creative Design</p>
+                                            </div>
+                                        </div><span class="status progress">In Progress</span>
+                                    </div>
+                                    <div class="project-row">
+                                        <div class="project-details">
+                                            <div class="project-icon">📱</div>
+                                            <div>
+                                                <h4>Mobile Application</h4>
+                                                <p>App Development</p>
+                                            </div>
+                                        </div><span class="status progress">In Progress</span>
+                                    </div>
+                                    <div class="project-row">
+                                        <div class="project-details">
+                                            <div class="project-icon">📊</div>
+                                            <div>
+                                                <h4>Marketing Campaign</h4>
+                                                <p>Digital Marketing</p>
+                                            </div>
+                                        </div><span class="status completed">Completed</span>
+                                    </div>
+                                </div>
+                            </section>
+                            < !-- Bottom Grid -->
+                                <section class="bottom-grid">
+                                    <div class="content-card" id="activity">
+                                        <h2>Recent Activity</h2>
+                                        <p class="card-subtitle">Your latest workspace updates.</p>
+                                        <div class="activity-item"><span class="activity-dot purple-dot"></span>
+                                            <div>
+                                                <h4>Website project completed</h4>
+                                                <p>Project status updated.</p>
+                                            </div>
+                                        </div>
+                                        <div class="activity-item"><span class="activity-dot blue-dot"></span>
+                                            <div>
+                                                <h4>New design started</h4>
+                                                <p>Brand identity project.</p>
+                                            </div>
+                                        </div>
+                                        <div class="activity-item"><span class="activity-dot green-dot"></span>
+                                            <div>
+                                                <h4>Welcome to NOVA</h4>
+                                                <p>Your account is ready.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="content-card profile-card" id="settings">
+                                        <div class="profile-avatar large" id="largeAvatar">N</div>
+                                        <h2 id="profileName">NOVA User</h2>
+                                        <p id="profileEmail">user@example.com</p>
+                                        <div class="profile-info">
+                                            <p>Account Type <span>Member</span></p>
+                                            <p>Account Status <span class="online">Active</span></p>
+                                        </div><button class="profile-btn" id="profileLogout">Logout Account
+                                        </button>
+                                    </div>
+                                </section>
+                                <footer class="dashboard-footer">© 2026 NOVA Studio. All Rights Reserved. </footer>
+            </main>
+    </div>
+    <script>
+
+        // Check login session
+        const session = JSON.parse(sessionStorage.getItem("novaSession") || "null");
+
+        if (!session) {
+            window.location.replace("login.html");
+        }
+
+        // Display user details
+        if (session) {
+            const name = session.name || "User";
+            const email = session.email || "";
+
+            document.getElementById("welcomeName").textContent = name;
+            document.getElementById("sidebarName").textContent = name;
+            document.getElementById("profileName").textContent = name;
+            document.getElementById("profileEmail").textContent = email;
+
+            document.getElementById("sidebarAvatar").textContent =
+                name.charAt(0).toUpperCase();
+
+            document.getElementById("profileAvatar").textContent =
+                name.charAt(0).toUpperCase();
+
+            document.getElementById("largeAvatar").textContent =
+                name.charAt(0).toUpperCase();
+        }
+
+
+        // Sidebar mobile menu
+        const menuToggle = document.getElementById("menuToggle");
+        const sidebar = document.getElementById("sidebar");
+
+        menuToggle.addEventListener("click", () => {
+            sidebar.classList.toggle("open");
+        });
+
+        document.querySelectorAll(".side-link").forEach(link => {
+            link.addEventListener("click", () => {
+                document.querySelectorAll(".side-link").forEach(item => {
+                    item.classList.remove("active");
+                });
+
+                link.classList.add("active");
+                sidebar.classList.remove("open");
+            });
+        });
+
+
+        // Add new project
+        const addProjectBtn = document.getElementById("addProjectBtn");
+        const projectList = document.getElementById("projectList");
+
+        function updateProjectCounts() {
+            const projects = [...projectList.querySelectorAll(".project-row")];
+
+            const completed = projects.filter(project =>
+                project.querySelector(".status").classList.contains("completed")
+            ).length;
+
+            const progress = projects.length - completed;
+
+            document.getElementById("projectCount").textContent =
+                String(projects.length).padStart(2, "0");
+
+            document.getElementById("completedCount").textContent =
+                String(completed).padStart(2, "0");
+
+            document.getElementById("progressCount").textContent =
+                String(progress).padStart(2, "0");
+        }
+
+        addProjectBtn.addEventListener("click", () => {
+
+            const projectName = prompt("Enter your project name:");
+
+            if (!projectName || !projectName.trim()) {
+                return;
+            }
+
+            const row = document.createElement("div");
+            row.className = "project-row";
+
+            const details = document.createElement("div");
+            details.className = "project-details";
+
+            const icon = document.createElement("div");
+            icon.className = "project-icon";
+            icon.textContent = "✨";
+
+            const info = document.createElement("div");
+
+            const heading = document.createElement("h4");
+            heading.textContent = projectName.trim();
+
+            const description = document.createElement("p");
+            description.textContent = "New Creative Project";
+
+            info.append(heading, description);
+            details.append(icon, info);
+
+            const status = document.createElement("span");
+            status.className = "status progress";
+            status.textContent = "In Progress";
+
+            row.append(details, status);
+            projectList.appendChild(row);
+
+            updateProjectCounts();
+        });
+
+
+        // Logout function
+        function logout() {
+            sessionStorage.removeItem("novaSession");
+            window.location.replace("login.html");
+        }
+
+        document.getElementById("logoutBtn").addEventListener("click", logout);
+
+        document.getElementById("profileLogout").addEventListener("click", logout);
+
+        // Initial dashboard counts
+        updateProjectCounts();
+
+    </script>
+</body>
+
+</html>
